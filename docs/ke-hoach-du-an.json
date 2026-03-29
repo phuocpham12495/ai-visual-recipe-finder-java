@@ -1,0 +1,110 @@
+{
+  "project": "ai-visual-recipe-finder-java",
+  "version": "1.0.0",
+  "created": "2026-03-28",
+  "features": [
+    {
+      "id": "F01",
+      "name": "Upload ảnh nguyên liệu",
+      "priority": "P0",
+      "status": "done",
+      "sprint": 1,
+      "dependencies": []
+    },
+    {
+      "id": "F02",
+      "name": "AI nhận diện nguyên liệu (Gemini)",
+      "priority": "P0",
+      "status": "done",
+      "sprint": 1,
+      "dependencies": ["F01"]
+    },
+    {
+      "id": "F03",
+      "name": "Hiển thị danh sách nguyên liệu",
+      "priority": "P0",
+      "status": "done",
+      "sprint": 1,
+      "dependencies": ["F02"]
+    },
+    {
+      "id": "F04",
+      "name": "Gợi ý công thức (recipe cards)",
+      "priority": "P0",
+      "status": "done",
+      "sprint": 1,
+      "dependencies": ["F02"]
+    },
+    {
+      "id": "F05",
+      "name": "Xem chi tiết công thức",
+      "priority": "P0",
+      "status": "done",
+      "sprint": 1,
+      "dependencies": ["F04"]
+    },
+    {
+      "id": "F06",
+      "name": "Quản lý công thức (CRUD)",
+      "priority": "P1",
+      "status": "done",
+      "sprint": 1,
+      "dependencies": ["F05"]
+    },
+    {
+      "id": "F07",
+      "name": "Phân trang (5/page)",
+      "priority": "P1",
+      "status": "done",
+      "sprint": 1,
+      "dependencies": ["F06"]
+    },
+    {
+      "id": "F08",
+      "name": "Tạo ảnh AI (Imagen)",
+      "priority": "P1",
+      "status": "done",
+      "sprint": 1,
+      "dependencies": ["F06"]
+    },
+    {
+      "id": "F09",
+      "name": "SQLite database + seed data",
+      "priority": "P0",
+      "status": "done",
+      "sprint": 1,
+      "dependencies": []
+    },
+    {
+      "id": "F10",
+      "name": "Navigation (scene switching)",
+      "priority": "P0",
+      "status": "done",
+      "sprint": 1,
+      "dependencies": []
+    }
+  ],
+  "risks": [
+    {
+      "id": "R01",
+      "description": "Gemini API rate limiting",
+      "probability": "medium",
+      "impact": "medium",
+      "mitigation": "Retry logic + user-facing error message"
+    },
+    {
+      "id": "R02",
+      "description": "Imagen API không khả dụng",
+      "probability": "low",
+      "impact": "low",
+      "mitigation": "Fallback placeholder image URL"
+    },
+    {
+      "id": "R03",
+      "description": "Large image upload gây OOM",
+      "probability": "low",
+      "impact": "high",
+      "mitigation": "File size validation (max 5MB)"
+    }
+  ]
+}

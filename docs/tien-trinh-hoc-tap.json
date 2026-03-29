@@ -1,0 +1,92 @@
+{
+  "project": "ai-visual-recipe-finder-java",
+  "date": "2026-03-28",
+  "overall_progress": 100,
+  "concepts_practiced": [
+    {
+      "concept": "JavaFX Desktop Application",
+      "progress": 100,
+      "notes": "Tạo ứng dụng desktop hoàn chỉnh với JavaFX 21, bao gồm multiple views, navigation, và styling"
+    },
+    {
+      "concept": "MVC Architecture Pattern",
+      "progress": 100,
+      "notes": "Áp dụng Model-View-Controller: POJOs (model), JavaFX views (view), DatabaseManager + Service (controller)"
+    },
+    {
+      "concept": "SQLite with JDBC",
+      "progress": 100,
+      "notes": "Truy cập SQLite trực tiếp qua JDBC, schema init, seed data, CRUD operations"
+    },
+    {
+      "concept": "REST API Integration (HttpClient)",
+      "progress": 100,
+      "notes": "Sử dụng java.net.http.HttpClient gọi Gemini REST API, xử lý JSON request/response"
+    },
+    {
+      "concept": "AI/ML API Integration",
+      "progress": 100,
+      "notes": "Tích hợp Google Gemini (nhận diện ảnh) và Imagen (tạo ảnh) qua REST API"
+    },
+    {
+      "concept": "Async Programming (JavaFX Task)",
+      "progress": 100,
+      "notes": "Sử dụng javafx.concurrent.Task để chạy API calls off-thread, tránh freeze UI"
+    },
+    {
+      "concept": "Singleton Design Pattern",
+      "progress": 100,
+      "notes": "DatabaseManager dùng singleton synchronized, đảm bảo single SQLite connection"
+    },
+    {
+      "concept": "Callback/Consumer Pattern",
+      "progress": 100,
+      "notes": "Truyền Consumer<String> và Runnable giữa views để xử lý navigation"
+    },
+    {
+      "concept": "File I/O",
+      "progress": 100,
+      "notes": "Đọc ảnh (FileInputStream), ghi ảnh AI-generated (Files.write), base64 encode/decode"
+    },
+    {
+      "concept": "Cross-platform Conversion (React → Java)",
+      "progress": 100,
+      "notes": "Chuyển đổi component-based web app sang desktop app, mapping 1:1 tính năng và UI"
+    }
+  ],
+  "skills_breakdown": {
+    "state_management": {
+      "progress": 100,
+      "details": "Instance variables thay useState, visibility toggle thay conditional rendering"
+    },
+    "routing": {
+      "progress": 100,
+      "details": "Stack-based navigation thay React Router, scene switching"
+    },
+    "api_integration": {
+      "progress": 100,
+      "details": "HttpClient REST calls, base64 image encoding, JSON parse với Gson"
+    },
+    "database": {
+      "progress": 100,
+      "details": "SQLite JDBC, prepared statements, transactions, JOINs"
+    },
+    "ui_styling": {
+      "progress": 100,
+      "details": "JavaFX CSS inline styles, hover effects, drop shadows, rounded corners"
+    }
+  },
+  "knowledge_gaps": [
+    "JavaFX CSS external stylesheets (dùng inline styles thay vì CSS file)",
+    "TestFX framework cho UI testing",
+    "JavaFX FXML declarative UI (dùng programmatic thay FXML)",
+    "Java module system nâng cao (chỉ dùng cơ bản)"
+  ],
+  "recommended_next_exercises": [
+    "Thêm dark mode toggle cho ứng dụng",
+    "Implement FXML-based views thay cho programmatic UI",
+    "Thêm unit tests với JUnit 5 + TestFX",
+    "Tạo native installer (jpackage)",
+    "Thêm recipe favorites / bookmarking feature"
+  ]
+}

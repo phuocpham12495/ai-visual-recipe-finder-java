@@ -1,0 +1,118 @@
+# Mô tả dịch vụ nội bộ — AI Visual Recipe Finder Java
+# Vai trò: Người Viết Kỹ Thuật
+# Thời gian: 2026-03-28
+
+services:
+  database_manager:
+    name: DatabaseManager
+    package: com.recipefinder.db
+    type: Singleton
+    description: >
+      Quản lý kết nối SQLite và thao tác CRUD cho recipes, ingredients,
+      recipe_ingredients. Tự động tạo schema và seed data khi khởi tạo.
+    methods:
+      - name: getInstance()
+        return: DatabaseManager
+        description: Lấy instance duy nhất (Singleton pattern)
+      - name: getAllRecipes()
+        return: List<Recipe>
+        description: Lấy tất cả recipes (id, name, description, image_url)
+      - name: getRecipeById(String id)
+        return: Recipe (kèm ingredients)
+        description: Lấy chi tiết recipe + JOIN ingredients
+      - name: insertRecipe(name, description, instructions, imageUrl)
+        return: String (recipe ID)
+        description: Thêm recipe mới, tự sinh ID "REC_timestamp_random"
+      - name: updateRecipe(id, name, description, instructions, imageUrl)
+        return: boolean
+        description: Cập nhật recipe, dùng COALESCE để giữ giá trị cũ nếu null
+      - name: deleteRecipe(String id)
+        return: boolean
+        description: Xóa recipe + xóa ingredient mappings + xóa file ảnh local
+      - name: insertOrGetIngredient(String name)
+        return: String (ingredient ID)
+        description: Insert nếu chưa tồn tại, trả về ID existing nếu có
+      - name: mapRecipeIngredient(recipeId, ingredientId, quantity, unit)
+        return: void
+        description: Tạo liên kết recipe ↔ ingredient
+      - name: insertRecipeDirect(id, name, description, instructions, imageUrl)
+        return: void
+        description: Insert recipe với ID cho sẵn (dùng cho AI-generated recipes)
+
+  gemini_service:
+    name: GeminiService
+    package: com.recipefinder.service
+    type: Instance (cần apiKey)
+    description: >
+      Gọi Google Gemini AI API để nhận diện nguyên liệu từ ảnh
+      và tạo ảnh minh họa cho công thức nấu ăn.
+    constructor:
+      params:
+        - name: apiKey
+          type: String
+          description: Google Gemini API key
+    methods:
+      - name: identifyIngredients(File imageFile)
+        return: "Map<String, Object>"
+        description: >
+          Gửi ảnh tới Gemini, nhận diện nguyên liệu, gợi ý công thức.
+          Trả về map chứa "identifiedIngredients" (List<String>)
+          và "suggestedRecipes" (List<Recipe>).
+          Tự động lưu recipes + ingredients vào database.
+        api_endpoint: POST /models/gemini-2.5-flash:generateContent
+        payload: Multipart (text prompt + base64 image)
+      - name: generateRecipeImage(String recipeName)
+        return: String (đường dẫn file local) hoặc null
+        description: >
+          Tạo ảnh AI từ tên công thức, lưu file JPG vào uploads/.
+        api_endpoint: POST /models/imagen-4.0-fast-generate-001:predict
+        payload: JSON (prompt)
+
+  views:
+    home_view:
+      name: HomeView
+      package: com.recipefinder.view
+      description: >
+        Trang chủ: upload ảnh, gọi AI nhận diện, hiển thị kết quả.
+        Tương đương HomePage.jsx + ImageUploadComponent.jsx +
+        IdentifiedIngredientsList.jsx + RecipeSuggestionsList.jsx + RecipeCard.jsx.
+      dependencies:
+        - GeminiService
+      callbacks:
+        - onViewRecipe: Consumer<String> → navigate đến recipe detail
+
+    recipes_view:
+      name: RecipesView
+      package: com.recipefinder.view
+      description: >
+        Quản lý CRUD recipes: danh sách + pagination + form create/edit + delete.
+        Tương đương RecipesPage.jsx.
+      dependencies:
+        - DatabaseManager
+        - GeminiService
+      callbacks:
+        - onViewRecipe: Consumer<String> → navigate đến recipe detail
+
+    recipe_detail_view:
+      name: RecipeDetailView
+      package: com.recipefinder.view
+      description: >
+        Chi tiết recipe: hero image + meta badges + ingredients + instructions.
+        Tương đương RecipeDetailPage.jsx + RecipeDetailsComponent.jsx.
+      dependencies:
+        - DatabaseManager
+      callbacks:
+        - onBack: Runnable → navigate back
+
+  main_app:
+    name: RecipeFinderApp
+    package: com.recipefinder
+    type: JavaFX Application (entry point)
+    description: >
+      Entry point, quản lý header, navigation (stack-based).
+      Tương đương main.jsx + App.jsx.
+    navigation:
+      - "home" → HomeView
+      - "recipes" → RecipesView
+      - "recipe:{id}" → RecipeDetailView
+      - navigateBack() → pop from stack

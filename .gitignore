@@ -1,0 +1,28 @@
+# Compiled class files
+target/
+
+# IDE files
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database files
+*.db
+
+# Upload directory
+uploads/
+
+# Config file with API keys - NEVER commit this!
+src/main/resources/config.properties
+
+# Log files
+*.log
